@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
+import logo from "@/assets/logo.png";
 
 const footerLinks = [
   { name: "Home", href: "/" },
@@ -8,7 +9,6 @@ const footerLinks = [
   { name: "Service Areas", href: "/service-areas" },
   { name: "About", href: "/about" },
   { name: "Reviews", href: "/reviews" },
-  { name: "Gallery", href: "/gallery" },
   { name: "FAQs", href: "/faqs" },
   { name: "Contact", href: "/contact" },
 ];
@@ -21,12 +21,7 @@ export const Footer = () => {
           {/* Company Info */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xl">W</span>
-              </div>
-              <span className="font-bold text-lg text-foreground">
-                {siteConfig.businessName}
-              </span>
+              <img src={logo} alt={siteConfig.businessName} className="h-16 w-auto" />
             </div>
             <p className="text-muted-foreground text-sm mb-4">
               Your trusted partner for professional garage door repair, installation, and maintenance in {siteConfig.primaryArea}.

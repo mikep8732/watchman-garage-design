@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Phone, MessageSquare, Menu, X, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/siteConfig";
+import logo from "@/assets/logo.png";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -38,14 +39,7 @@ export const Header = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link to="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center shadow-lg">
-                <span className="text-primary-foreground font-bold text-xl">W</span>
-              </div>
-              <div className="hidden sm:block">
-                <span className="font-bold text-lg text-foreground">
-                  {siteConfig.businessName}
-                </span>
-              </div>
+              <img src={logo} alt={siteConfig.businessName} className="h-12 w-auto" />
             </Link>
           </div>
 
