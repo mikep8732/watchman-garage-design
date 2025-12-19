@@ -2,15 +2,19 @@ import { Link } from "react-router-dom";
 import { Phone, MessageSquare, Shield, Clock, Wrench, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/siteConfig";
+import heroImage from "@/assets/hero-garage-repair.jpg";
 
 export const HeroSection = () => {
   return (
-    <section className="relative min-h-[600px] md:min-h-[700px] flex items-center bg-gradient-to-b from-background to-card overflow-hidden">
-      {/* Background pattern */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-30" />
+    <section className="relative min-h-[600px] md:min-h-[700px] flex items-center overflow-hidden">
+      {/* Background image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${heroImage})` }}
+      />
       
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/10" />
+      {/* Light overlay for readability */}
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70" />
 
       {/* Content */}
       <div className="relative z-10 section-container">
