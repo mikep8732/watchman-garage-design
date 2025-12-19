@@ -16,8 +16,7 @@ export const CTABanner = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button
             size="lg"
-            variant="secondary"
-            className="text-lg font-bold h-14 px-8 bg-background text-foreground hover:bg-background/90"
+            className="text-lg font-bold h-14 px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90"
             asChild
           >
             <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}>
@@ -28,7 +27,7 @@ export const CTABanner = () => {
           <Button
             size="lg"
             variant="outline"
-            className="text-lg font-bold h-14 px-8 border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10"
+            className="text-lg font-bold h-14 px-8 border-2 border-primary-foreground text-primary-foreground bg-transparent hover:bg-primary-foreground/10"
             asChild
           >
             <Link to="/contact">

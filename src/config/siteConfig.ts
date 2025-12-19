@@ -4,8 +4,8 @@
 export const siteConfig = {
   businessName: "Watchman Garage Doors",
   tagline: "Reliable Garage Door Repair & Installation",
-  phone: "(256) 555-0199", // Replace with actual phone
-  email: "info@watchmangaragedoors.com",
+  phone: "(256) 384-5544",
+  email: "watchmangaragedoors@gmail.com",
   
   // Service Area
   primaryArea: "Madison County, Alabama",
@@ -22,8 +22,9 @@ export const siteConfig = {
   
   // Business Hours (no emergency/24-7 claims)
   hours: {
-    weekdays: "Monday - Friday: 7:00 AM - 6:00 PM",
-    saturday: "Saturday: 8:00 AM - 4:00 PM",
+    weekdays: "Monday - Thursday: 7:00 AM - 7:00 PM",
+    friday: "Friday: 7:00 AM - 3:00 PM",
+    saturday: "Saturday: Closed",
     sunday: "Sunday: Closed",
     note: "Same-day service available when schedule permits",
   },
