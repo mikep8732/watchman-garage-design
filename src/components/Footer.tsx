@@ -89,6 +89,7 @@ export const Footer = () => {
                 <Clock className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                 <div className="text-muted-foreground">
                   <p>{siteConfig.hours.weekdays}</p>
+                  <p>{siteConfig.hours.friday}</p>
                   <p>{siteConfig.hours.saturday}</p>
                   <p>{siteConfig.hours.sunday}</p>
                   <p className="text-primary mt-2">{siteConfig.hours.note}</p>

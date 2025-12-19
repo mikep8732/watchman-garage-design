@@ -45,7 +45,7 @@ const ContactPage = () => {
                   <Clock className="h-6 w-6 text-primary mt-1" />
                   <div>
                     <h3 className="font-bold text-foreground mb-1">Hours</h3>
-                    <p className="text-muted-foreground text-sm">{siteConfig.hours.weekdays}<br />{siteConfig.hours.saturday}<br />{siteConfig.hours.sunday}</p>
+                    <p className="text-muted-foreground text-sm">{siteConfig.hours.weekdays}<br />{siteConfig.hours.friday}<br />{siteConfig.hours.saturday}<br />{siteConfig.hours.sunday}</p>
                     <p className="text-primary text-sm mt-1">{siteConfig.hours.note}</p>
                   </div>
                 </div>
