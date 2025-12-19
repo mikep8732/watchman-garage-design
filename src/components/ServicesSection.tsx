@@ -1,106 +1,107 @@
+import { Link } from "react-router-dom";
 import {
   Wrench,
   Zap,
-  Clock,
   Settings,
-  DoorOpen,
-  Hammer,
-  Shield,
-  Radio,
   Cog,
-  AlertCircle,
+  Radio,
+  DoorOpen,
+  CircleDot,
+  Eye,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 const services = [
   {
     icon: Wrench,
-    title: "Tune-Ups & Maintenance",
+    title: "Tune-Up & Maintenance",
     description:
-      "Keep your garage door running smoothly with regular maintenance and adjustments to prevent future problems.",
+      "Preventive maintenance to keep your door running smoothly—lubrication, hardware inspection, and balance testing.",
   },
   {
     icon: Zap,
     title: "Broken Spring Replacement",
     description:
-      "Fast replacement of broken torsion and extension springs. We carry springs for all door sizes and weights.",
+      "Safe, fast replacement of broken torsion springs. We carry springs for most door sizes and weights.",
   },
   {
     icon: Settings,
-    title: "Cable Repair & Replacement",
+    title: "Cable & Off-Track Repair",
     description:
-      "Fix popped or frayed cables quickly to restore safe operation of your garage door system.",
+      "Fix broken, frayed, or popped cables and get off-track doors back running safely.",
   },
   {
-    icon: DoorOpen,
-    title: "Off-Track Door Repair",
+    icon: CircleDot,
+    title: "Roller Replacement",
     description:
-      "Get your door back on track safely and quickly. We'll realign and test for smooth operation.",
+      "Reduce noise and improve operation with new rollers—nylon or steel options for quiet performance.",
   },
   {
     icon: Cog,
-    title: "Garage Door Openers",
+    title: "Opener Repair & Installation",
     description:
-      "Professional installation and replacement of all major opener brands with warranty coverage.",
+      "Repair your existing opener or upgrade to a quiet belt-drive with smart features and WiFi control.",
+  },
+  {
+    icon: Eye,
+    title: "Sensor Alignment",
+    description:
+      "Fix safety sensor problems to ensure your door reverses properly when something is in the way.",
   },
   {
     icon: Radio,
     title: "Remote & Keypad Programming",
     description:
-      "Program new remotes, keypads, and smart controls for convenient access to your garage.",
-  },
-  {
-    icon: Hammer,
-    title: "New Door Installation",
-    description:
-      "Complete installation of new garage doors with professional fitting and finishing.",
-  },
-  {
-    icon: Shield,
-    title: "Panel Repair & Replacement",
-    description:
-      "Replace damaged panels to restore your door's appearance and functionality.",
+      "Program new remotes, keypads, or vehicle HomeLink systems for convenient access.",
   },
   {
     icon: DoorOpen,
-    title: "Full Door Replacement",
+    title: "New Door Installation",
     description:
-      "Upgrade to a new door with modern style, better insulation, and improved security features.",
-  },
-  {
-    icon: AlertCircle,
-    title: "24/7 Emergency Repair",
-    description:
-      "Stuck with a door that won't close? We provide emergency repairs any time, day or night.",
+      "Upgrade your curb appeal with a new garage door—multiple styles, insulation, and window options.",
   },
 ];
 
 export const ServicesSection = () => {
   return (
-    <section id="services" className="section-container bg-muted/30">
+    <section id="services" className="section-container bg-card/50">
       <div className="text-center mb-12">
-        <h2 className="section-title">Garage Door Repair Services</h2>
+        <h2 className="section-title">Garage Door Services</h2>
         <p className="section-subtitle">
-          From simple repairs to complete installations, we handle all your garage door needs
+          From simple repairs to complete installations, we handle all your garage door needs with care
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {services.map((service, index) => (
-          <Card key={index} className="p-6 hover:shadow-lg transition-shadow border-2 hover:border-primary/50">
-            <service.icon className="h-12 w-12 text-primary mb-4" />
-            <h3 className="text-xl font-bold text-foreground mb-3">
+          <Card
+            key={index}
+            className="p-6 card-lift border-border hover:border-primary/50 bg-card"
+          >
+            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+              <service.icon className="h-6 w-6 text-primary" />
+            </div>
+            <h3 className="text-lg font-bold text-foreground mb-2">
               {service.title}
             </h3>
-            <p className="text-muted-foreground mb-4">{service.description}</p>
-            <a
-              href="#contact"
-              className="text-sm font-semibold text-primary hover:underline"
+            <p className="text-muted-foreground text-sm mb-4">{service.description}</p>
+            <Link
+              to="/contact"
+              className="text-sm font-semibold text-primary hover:underline inline-flex items-center"
             >
-              Request This Service →
-            </a>
+              Request Service →
+            </Link>
           </Card>
         ))}
+      </div>
+
+      <div className="text-center mt-10">
+        <Link
+          to="/services"
+          className="text-primary font-semibold hover:underline inline-flex items-center text-lg"
+        >
+          View All Services & Details →
+        </Link>
       </div>
     </section>
   );

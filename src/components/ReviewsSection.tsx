@@ -1,58 +1,42 @@
+import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const reviews = [
   {
-    name: "Sarah M.",
-    location: "Downtown",
+    name: "James T.",
+    location: "Huntsville",
     rating: 5,
-    text: "Our garage door spring broke on a Saturday morning and they came out the same day! The technician was professional, explained everything clearly, and had us back up and running in less than an hour. Highly recommend!",
+    text: "My garage door spring broke on a Saturday and they came out the same day. The technician explained everything clearly before starting and the price was exactly what he quoted. Very professional.",
   },
   {
-    name: "Mike R.",
-    location: "Westside",
+    name: "Michelle R.",
+    location: "Madison",
     rating: 5,
-    text: "I called three companies for quotes on a new garage door opener. Guardian had the best price and installed it the next day. The technician was friendly, cleaned up everything, and even programmed all our remotes. Great service!",
+    text: "We needed a new opener installed. They helped us choose a quiet belt-drive model and set up the WiFi controls. Clean work, fair price, and they took the old unit with them.",
   },
   {
-    name: "Jennifer L.",
-    location: "Northbrook",
+    name: "Robert K.",
+    location: "Harvest",
     rating: 5,
-    text: "My garage door was making terrible noises for weeks. They came out, did a complete tune-up, and now it's quieter than when it was new. Very happy with the work and the warranty they provided.",
-  },
-  {
-    name: "David T.",
-    location: "Eastview",
-    rating: 5,
-    text: "Emergency repair at 10pm on a weeknight - our door wouldn't close and we couldn't leave it open overnight. They had someone here within an hour and fixed it quickly. Cannot thank them enough for the fast response.",
-  },
-  {
-    name: "Lisa K.",
-    location: "Riverside",
-    rating: 5,
-    text: "We upgraded to a new insulated garage door and the difference is amazing. The installation team was efficient, professional, and the door looks beautiful. The whole process was smooth from quote to completion.",
-  },
-  {
-    name: "Tom H.",
-    location: "Oakwood",
-    rating: 5,
-    text: "Honest, upfront pricing and excellent workmanship. They replaced two broken cables and adjusted the tracks. The technician took time to explain what was wrong and showed me how to maintain it properly.",
+    text: "Our door was making terrible noises. They did a complete tune-up, replaced some worn rollers, and now it's whisper quiet. Honest about what needed fixing and what didn't.",
   },
 ];
 
 export const ReviewsSection = () => {
   return (
-    <section id="reviews" className="section-container bg-muted/30">
+    <section id="reviews" className="section-container bg-background">
       <div className="text-center mb-12">
         <h2 className="section-title">What Our Customers Say</h2>
         <p className="section-subtitle">
-          Real reviews from local homeowners who trust us with their garage doors
+          Real feedback from homeowners in Madison County
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
         {reviews.map((review, index) => (
-          <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
+          <Card key={index} className="p-6 card-lift bg-card border-border">
             <div className="flex gap-1 mb-4">
               {[...Array(review.rating)].map((_, i) => (
                 <Star
@@ -69,12 +53,15 @@ export const ReviewsSection = () => {
                   {review.location}
                 </div>
               </div>
-              <div className="text-xs font-semibold text-primary border border-primary px-2 py-1 rounded">
-                Verified
-              </div>
             </div>
           </Card>
         ))}
+      </div>
+
+      <div className="text-center">
+        <Button variant="outline" asChild className="border-primary/50">
+          <Link to="/reviews">Read More Reviews</Link>
+        </Button>
       </div>
     </section>
   );
