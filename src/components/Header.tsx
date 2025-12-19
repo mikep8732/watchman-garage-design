@@ -10,7 +10,6 @@ const navigation = [
   { name: "Service Areas", href: "/service-areas" },
   { name: "About", href: "/about" },
   { name: "Reviews", href: "/reviews" },
-  { name: "Gallery", href: "/gallery" },
   { name: "FAQs", href: "/faqs" },
   { name: "Contact", href: "/contact" },
 ];
