@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Wrench, Zap, Settings, Cog, Radio, DoorOpen, CircleDot, Eye, AlertTriangle } from "lucide-react";
 import { servicesConfig, siteConfig } from "@/config/siteConfig";
+import servicesHeroImg from "@/assets/services-hero.jpg";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Wrench, Zap, Settings, Cog, Radio, DoorOpen, CircleDot, Eye,
@@ -16,13 +17,24 @@ const ServicesPage = () => {
     <div className="min-h-screen pb-20 lg:pb-0">
       <Header />
       <main>
-        <section className="section-container">
-          <div className="text-center mb-12">
-            <h1 className="section-title">Our Garage Door Services</h1>
-            <p className="section-subtitle">
-              Professional repair and installation services for homes in {siteConfig.primaryArea}
-            </p>
+        {/* Hero Section */}
+        <section className="relative h-64 md:h-80 overflow-hidden">
+          <div 
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${servicesHeroImg})` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/60" />
+          <div className="relative z-10 h-full flex items-center">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Our Garage Door Services</h1>
+              <p className="text-xl text-muted-foreground max-w-2xl">
+                Professional repair and installation services for homes in {siteConfig.primaryArea}
+              </p>
+            </div>
           </div>
+        </section>
+
+        <section className="section-container">
 
           <div className="space-y-16">
             {servicesConfig.map((service) => {
