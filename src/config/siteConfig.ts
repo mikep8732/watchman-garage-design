@@ -16,6 +16,7 @@ export const siteConfig = {
     "Meridianville",
     "Hazel Green",
     "Owens Cross Roads",
+    "New Market",
     "Athens",
     "Decatur",
   ],

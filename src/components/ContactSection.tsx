@@ -8,14 +8,14 @@ export const ContactSection = () => {
       <div className="text-center mb-12">
         <h2 className="section-title">Ready to Schedule?</h2>
         <p className="section-subtitle">
-          Give us a call and we'll get your service scheduled
+          Give us a call or text and we'll get your service scheduled
         </p>
       </div>
 
       <div className="max-w-3xl mx-auto">
         {/* Call to Schedule CTA */}
         <div className="bg-primary text-primary-foreground p-10 rounded-2xl text-center mb-10">
-          <h3 className="text-2xl font-bold mb-4">Call to Schedule</h3>
+          <h3 className="text-2xl font-bold mb-4">Call/Text to Schedule</h3>
           <Button
             asChild
             size="lg"

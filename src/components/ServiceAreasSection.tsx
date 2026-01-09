@@ -29,7 +29,7 @@ export const ServiceAreasSection = () => {
         <div className="text-center p-6 bg-primary/10 rounded-lg border border-primary/20">
           <p className="text-foreground mb-4">
             Don't see your area listed?{" "}
-            <strong>Call or text us</strong>—we may still be able to help.
+            <strong>Call/text us</strong>—we may still be able to help.
           </p>
           <Button variant="outline" asChild className="border-primary/50">
             <Link to="/service-areas">View All Service Areas</Link>

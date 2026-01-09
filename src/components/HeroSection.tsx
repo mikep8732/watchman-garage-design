@@ -34,7 +34,7 @@ export const HeroSection = () => {
             <Button size="lg" className="text-lg font-bold h-14 px-8 btn-glow" asChild>
               <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}>
                 <Phone className="mr-2 h-6 w-6" />
-                Call / Text Now
+                Call Now
               </a>
             </Button>
             <Button

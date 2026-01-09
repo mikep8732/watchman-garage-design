@@ -8,7 +8,6 @@ const footerLinks = [
   { name: "Services", href: "/services" },
   { name: "Service Areas", href: "/service-areas" },
   { name: "About", href: "/about" },
-  { name: "Reviews", href: "/reviews" },
   { name: "FAQs", href: "/faqs" },
   { name: "Contact", href: "/contact" },
 ];
@@ -21,7 +20,7 @@ export const Footer = () => {
           {/* Company Info */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img src={logo} alt={siteConfig.businessName} className="h-16 w-auto" />
+              <img src={logo} alt={siteConfig.businessName} className="h-20 w-auto" />
             </div>
             <p className="text-muted-foreground text-sm mb-4">
               Your trusted partner for professional garage door repair, installation, and maintenance in {siteConfig.primaryArea}.
@@ -100,18 +99,12 @@ export const Footer = () => {
               © {new Date().getFullYear()} {siteConfig.businessName}. All rights reserved.
             </p>
             <div className="flex gap-6">
-              <a
-                href="#"
+              <Link
+                to="/privacy-policy"
                 className="text-muted-foreground hover:text-primary transition-colors text-sm"
               >
                 Privacy Policy
-              </a>
-              <a
-                href="#"
-                className="text-muted-foreground hover:text-primary transition-colors text-sm"
-              >
-                Terms of Service
-              </a>
+              </Link>
             </div>
           </div>
         </div>

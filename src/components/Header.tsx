@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Phone, MessageSquare, Menu, X, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,6 @@ const navigation = [
   { name: "Services", href: "/services" },
   { name: "Service Areas", href: "/service-areas" },
   { name: "About", href: "/about" },
-  { name: "Reviews", href: "/reviews" },
   { name: "FAQs", href: "/faqs" },
   { name: "Contact", href: "/contact" },
 ];
@@ -18,14 +17,34 @@ const navigation = [
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    if (mobileMenuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("touchstart", handleClickOutside as any);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside as any);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       {/* Top contact bar - desktop only */}
       <div className="hidden lg:block bg-secondary text-secondary-foreground">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex justify-end items-center gap-6 text-sm">
-          <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`} className="flex items-center gap-2 hover:text-primary transition-colors">
-            <Phone className="h-4 w-4" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex justify-end items-center gap-8 text-sm">
+          <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`} className="flex items-center gap-2 hover:text-primary transition-colors text-base font-bold">
+            <Phone className="h-5 w-5 text-primary" />
             {siteConfig.phone}
           </a>
           <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 hover:text-primary transition-colors">
@@ -34,12 +53,15 @@ export const Header = () => {
           </a>
         </div>
       </div>
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link to="/" className="flex items-center gap-3">
-              <img src={logo} alt={siteConfig.businessName} className="h-12 w-auto" />
+      <nav ref={menuRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="flex justify-between items-center h-20 md:h-24">
+          {/* Spacer for mobile to balance the menu button */}
+          <div className="lg:hidden w-10"></div>
+
+          {/* Logo - centered on mobile, left on desktop */}
+          <div className="flex-shrink-0 absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0">
+            <Link to="/">
+              <img src={logo} alt={siteConfig.businessName} className="h-16 lg:h-20 w-auto" />
             </Link>
           </div>
 
@@ -65,7 +87,7 @@ export const Header = () => {
             <Button variant="outline" size="sm" asChild className="border-primary/50 text-foreground hover:bg-primary/10">
               <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}>
                 <Phone className="mr-2 h-4 w-4" />
-                Call/Text
+                Call Now
               </a>
             </Button>
             <Button size="sm" className="btn-glow" asChild>
@@ -76,7 +98,7 @@ export const Header = () => {
             </Button>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile menu button - right side on mobile */}
           <button
             className="lg:hidden p-2 text-foreground"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -112,7 +134,7 @@ export const Header = () => {
                 <Button variant="outline" asChild className="w-full">
                   <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}>
                     <Phone className="mr-2 h-4 w-4" />
-                    Call/Text Now
+                    Call Now
                   </a>
                 </Button>
                 <Button asChild className="w-full btn-glow">

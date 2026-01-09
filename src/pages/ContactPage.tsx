@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBottomCTA } from "@/components/MobileBottomCTA";
-import { Phone, Clock, Mail, CheckCircle } from "lucide-react";
+import { Phone, Clock, Mail, CheckCircle, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/siteConfig";
 
@@ -12,28 +12,42 @@ const ContactPage = () => {
       <main>
         <section className="section-container">
           <div className="text-center mb-12">
-            <h1 className="section-title">Contact Us</h1>
-            <p className="section-subtitle">Ready to schedule? Give us a call.</p>
+            <h1 className="section-title">Schedule Service</h1>
+            <p className="section-subtitle">Book online or give us a call.</p>
           </div>
 
-          <div className="max-w-2xl mx-auto">
-            {/* Call to Schedule CTA */}
-            <div className="bg-primary text-primary-foreground p-10 rounded-2xl text-center mb-10">
-              <h2 className="text-2xl font-bold mb-4">Call to Schedule</h2>
+          <div className="max-w-4xl mx-auto">
+            {/* Calendly Embed */}
+            <div className="mb-10">
+              <div className="flex items-center justify-center gap-2 mb-6">
+                <Calendar className="h-6 w-6 text-primary" />
+                <h2 className="text-xl font-bold text-foreground">Book Online</h2>
+              </div>
+              <div className="bg-card rounded-2xl border border-border overflow-hidden">
+                <iframe
+                  src="https://calendly.com/watchmangaragedoors/30min?hide_gdpr_banner=1"
+                  width="100%"
+                  height="700"
+                  frameBorder="0"
+                  title="Schedule Service"
+                  className="w-full"
+                />
+              </div>
+            </div>
+
+            {/* Alternative Contact */}
+            <div className="text-center mb-10">
+              <p className="text-muted-foreground mb-4">Or contact us directly:</p>
               <Button
                 asChild
                 size="lg"
-                variant="secondary"
-                className="text-2xl font-bold py-8 px-12 h-auto"
+                className="text-xl font-bold py-6 px-10 h-auto"
               >
                 <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}>
-                  <Phone className="mr-3 h-7 w-7" />
+                  <Phone className="mr-3 h-6 w-6" />
                   {siteConfig.phone}
                 </a>
               </Button>
-              <p className="text-primary-foreground/80 mt-4">
-                We'll schedule a time that works for you.
-              </p>
             </div>
 
             {/* Info Cards */}

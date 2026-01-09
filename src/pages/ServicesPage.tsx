@@ -87,6 +87,9 @@ const ServicesPage = () => {
                     <Button asChild>
                       <Link to="/contact">Request This Service</Link>
                     </Button>
+                    <Button variant="outline" asChild>
+                      <Link to={`/services/${service.id}`}>Learn More</Link>
+                    </Button>
                   </div>
                 </Card>
               );

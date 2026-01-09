@@ -22,7 +22,7 @@ export const BrandsSection = () => {
       </div>
 
       <p className="text-center text-muted-foreground mt-8 text-sm">
-        Don't see your brand? We likely service it. Give us a call to confirm.
+        Don't see your brand? We likely service it. Give us a call or text to confirm.
       </p>
     </section>
   );

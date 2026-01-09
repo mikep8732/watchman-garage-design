@@ -11,7 +11,7 @@ export const CTABanner = () => {
           Get Your Garage Door Working Smoothly Again
         </h2>
         <p className="text-xl text-primary-foreground/90 mb-8">
-          Call or text now for fast, reliable service in {siteConfig.primaryArea}.
+          Call now for fast, reliable service in {siteConfig.primaryArea}.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button

@@ -10,7 +10,7 @@ export const MobileBottomCTA = () => {
         <Button variant="outline" className="flex-1 font-semibold" asChild>
           <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}>
             <Phone className="mr-2 h-5 w-5" />
-            Call/Text
+            Call Now
           </a>
         </Button>
         <Button className="flex-1 font-semibold btn-glow" asChild>

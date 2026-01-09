@@ -15,45 +15,44 @@ const ServiceAreasPage = () => {
           <div className="text-center mb-12">
             <h1 className="section-title">Service Areas</h1>
             <p className="section-subtitle">
-              Professional garage door repair and installation throughout {siteConfig.primaryArea} and surrounding communities.
+              Proudly serving {siteConfig.primaryArea} and surrounding communities.
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto space-y-12">
-            {siteConfig.serviceAreas.map((area) => (
-              <div key={area} className="p-6 bg-card rounded-lg border border-border">
-                <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
-                  <MapPin className="h-6 w-6 text-primary" />
-                  Garage Door Repair in {area}
-                </h2>
-                <p className="text-muted-foreground mb-4">
-                  We provide professional garage door services to homeowners in {area}. Same-day service available when schedule permits.
-                </p>
-                <h3 className="font-bold text-foreground mb-2">Common issues we fix:</h3>
-                <ul className="grid grid-cols-2 gap-2 mb-4 text-sm text-muted-foreground">
-                  <li>• Broken springs</li>
-                  <li>• Cable repairs</li>
-                  <li>• Opener issues</li>
-                  <li>• Off-track doors</li>
-                  <li>• Noisy operation</li>
-                  <li>• Sensor problems</li>
-                </ul>
-                <Button asChild size="sm">
-                  <Link to="/contact">Get Service in {area}</Link>
+          <div className="max-w-3xl mx-auto">
+            {/* Service Areas Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+              {siteConfig.serviceAreas.map((area) => (
+                <Link
+                  key={area}
+                  to={`/service-areas/${area.toLowerCase().replace(/\s+/g, "-")}`}
+                  className="flex items-center gap-2 p-3 bg-card rounded-lg border border-border hover:border-primary hover:bg-primary/5 transition-colors group"
+                >
+                  <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
+                  <span className="text-foreground font-medium group-hover:text-primary transition-colors">{area}</span>
+                </Link>
+              ))}
+            </div>
+
+            {/* CTA */}
+            <div className="text-center p-8 bg-primary/10 rounded-lg border border-primary/20">
+              <p className="text-foreground mb-2">
+                Don't see your area listed?
+              </p>
+              <p className="text-muted-foreground mb-6">
+                Give us a call or text—we may still be able to help.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Button asChild>
+                  <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}>
+                    <Phone className="mr-2 h-4 w-4" />
+                    {siteConfig.phone}
+                  </a>
+                </Button>
+                <Button variant="outline" asChild>
+                  <Link to="/contact">Request a Quote</Link>
                 </Button>
               </div>
-            ))}
-
-            <div className="text-center p-6 bg-primary/10 rounded-lg border border-primary/20">
-              <p className="text-foreground mb-4">
-                Don't see your area? <strong>Call us</strong>—we may still be able to help.
-              </p>
-              <Button asChild>
-                <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}>
-                  <Phone className="mr-2 h-4 w-4" />
-                  {siteConfig.phone}
-                </a>
-              </Button>
             </div>
           </div>
         </section>
