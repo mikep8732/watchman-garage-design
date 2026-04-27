@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Phone, MessageSquare, Menu, X, Mail } from "lucide-react";
+import { Phone, MessageSquare, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/siteConfig";
 import logo from "@/assets/logo.png";
@@ -42,15 +42,14 @@ export const Header = () => {
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       {/* Top contact bar - desktop only */}
       <div className="hidden lg:block bg-secondary text-secondary-foreground">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex justify-end items-center gap-8 text-sm">
-          <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`} className="flex items-center gap-2 hover:text-primary transition-colors text-base font-bold">
-            <Phone className="h-5 w-5 text-primary" />
-            {siteConfig.phone}
-          </a>
-          <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 hover:text-primary transition-colors">
-            <Mail className="h-4 w-4" />
-            {siteConfig.email}
-          </a>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex justify-center items-center text-sm">
+          <span className="font-semibold">Same-Day Service Available</span>
+          <span className="mx-3 text-white/40">|</span>
+          <span>Call: <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`} className="font-bold hover:text-primary transition-colors">{siteConfig.phone}</a></span>
+          <span className="mx-3 text-white/40">|</span>
+          <span>Mon–Thu 7AM–7PM</span>
+          <span className="mx-3 text-white/40">|</span>
+          <span>Fri 7AM–3PM</span>
         </div>
       </div>
       <nav ref={menuRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
