@@ -12,7 +12,7 @@ const ContactPage = () => {
       <Header />
       <main>
         {/* Hero Banner */}
-        <section className="bg-secondary text-white py-16 md:py-24">
+        <section className="bg-secondary text-white py-12 md:py-16">
           <div className="section-container text-center">
             <p className="text-sm text-white/70 mb-4">
               <Link to="/" className="hover:text-primary transition-colors">Home</Link>
@@ -40,15 +40,15 @@ const ContactPage = () => {
               <h3 className="font-bold text-lg text-foreground mb-2">Phone</h3>
               <a
                 href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-                className="text-primary font-semibold hover:underline"
+                className="text-primary font-semibold hover:underline text-base"
               >
                 {siteConfig.phone}
               </a>
-              <p className="text-muted-foreground text-sm mt-3">
+              <p className="text-muted-foreground text-base mt-3">
                 Mon&ndash;Thu 7AM&ndash;7PM<br />
                 Fri 7AM&ndash;3PM
               </p>
-              <p className="text-primary text-sm mt-2 font-medium">
+              <p className="text-primary text-base mt-2 font-medium">
                 {siteConfig.hours.note}
               </p>
             </div>
@@ -61,11 +61,11 @@ const ContactPage = () => {
               <h3 className="font-bold text-lg text-foreground mb-2">Email</h3>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="text-primary font-semibold hover:underline text-sm"
+                className="text-primary font-semibold hover:underline text-base"
               >
                 {siteConfig.email}
               </a>
-              <p className="text-muted-foreground text-sm mt-3">
+              <p className="text-muted-foreground text-base mt-3">
                 We typically respond within a few hours.
               </p>
             </div>
@@ -76,8 +76,8 @@ const ContactPage = () => {
                 <MapPin className="h-6 w-6 text-primary" />
               </div>
               <h3 className="font-bold text-lg text-foreground mb-2">Location</h3>
-              <p className="text-primary font-semibold">{siteConfig.primaryArea}</p>
-              <p className="text-muted-foreground text-sm mt-3">
+              <p className="text-primary font-semibold text-base">{siteConfig.primaryArea}</p>
+              <p className="text-muted-foreground text-base mt-3">
                 Serving {siteConfig.serviceAreas.slice(0, 5).join(", ")},
                 &amp; surrounding areas.
               </p>

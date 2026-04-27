@@ -42,7 +42,7 @@ export const Header = () => {
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       {/* Top contact bar - desktop only */}
       <div className="hidden lg:block bg-secondary text-secondary-foreground">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex justify-center items-center text-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex justify-center items-center text-base">
           <span className="font-semibold">Same-Day Service Available</span>
           <span className="mx-3 text-white/40">|</span>
           <span>Call: <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`} className="font-bold hover:text-primary transition-colors">{siteConfig.phone}</a></span>
