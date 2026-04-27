@@ -1,7 +1,8 @@
+import { Link } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBottomCTA } from "@/components/MobileBottomCTA";
-import { Phone, Clock, Mail, CheckCircle, Calendar } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/siteConfig";
 
@@ -10,91 +11,105 @@ const ContactPage = () => {
     <div className="min-h-screen pb-20 lg:pb-0">
       <Header />
       <main>
-        <section className="section-container">
-          <div className="text-center mb-12">
-            <h1 className="section-title">Schedule Service</h1>
-            <p className="section-subtitle">Book online or give us a call.</p>
+        {/* Hero Banner */}
+        <section className="bg-secondary text-white py-16 md:py-24">
+          <div className="section-container text-center">
+            <p className="text-sm text-white/70 mb-4">
+              <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+              <span className="mx-2">&rsaquo;</span>
+              <span>Contact</span>
+            </p>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+              Contact {siteConfig.businessName}
+            </h1>
+            <p className="text-white/80 max-w-xl mx-auto text-base md:text-lg">
+              Have a question or need garage door service? Reach out by phone, email, or
+              visit our service areas below. We respond fast.
+            </p>
           </div>
+        </section>
 
-          <div className="max-w-4xl mx-auto">
-            {/* Calendly Embed */}
-            <div className="mb-10">
-              <div className="flex items-center justify-center gap-2 mb-6">
-                <Calendar className="h-6 w-6 text-primary" />
-                <h2 className="text-xl font-bold text-foreground">Book Online</h2>
+        {/* Info Cards */}
+        <section className="section-container py-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {/* Phone */}
+            <div className="bg-card rounded-2xl border border-border p-8 text-center card-lift">
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                <Phone className="h-6 w-6 text-primary" />
               </div>
-              <div className="bg-card rounded-2xl border border-border overflow-hidden">
-                <iframe
-                  src="https://calendly.com/watchmangaragedoors/30min?hide_gdpr_banner=1"
-                  width="100%"
-                  height="700"
-                  frameBorder="0"
-                  title="Schedule Service"
-                  className="w-full"
-                />
-              </div>
+              <h3 className="font-bold text-lg text-foreground mb-2">Phone</h3>
+              <a
+                href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
+                className="text-primary font-semibold hover:underline"
+              >
+                {siteConfig.phone}
+              </a>
+              <p className="text-muted-foreground text-sm mt-3">
+                Mon&ndash;Thu 7AM&ndash;7PM<br />
+                Fri 7AM&ndash;3PM
+              </p>
+              <p className="text-primary text-sm mt-2 font-medium">
+                {siteConfig.hours.note}
+              </p>
             </div>
 
-            {/* Alternative Contact */}
-            <div className="text-center mb-10">
-              <p className="text-muted-foreground mb-4">Or contact us directly:</p>
+            {/* Email */}
+            <div className="bg-card rounded-2xl border border-border p-8 text-center card-lift">
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                <Mail className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="font-bold text-lg text-foreground mb-2">Email</h3>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="text-primary font-semibold hover:underline break-all"
+              >
+                {siteConfig.email}
+              </a>
+              <p className="text-muted-foreground text-sm mt-3">
+                We typically respond within a few hours.
+              </p>
+            </div>
+
+            {/* Location */}
+            <div className="bg-card rounded-2xl border border-border p-8 text-center card-lift">
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                <MapPin className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="font-bold text-lg text-foreground mb-2">Location</h3>
+              <p className="text-primary font-semibold">{siteConfig.primaryArea}</p>
+              <p className="text-muted-foreground text-sm mt-3">
+                Serving {siteConfig.serviceAreas.slice(0, 5).join(", ")},
+                &amp; surrounding areas.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Band */}
+        <section className="bg-primary py-14">
+          <div className="section-container text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-primary-foreground mb-6">
+              Need Help Now? Call Us Directly.
+            </h2>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
                 asChild
                 size="lg"
-                className="text-xl font-bold py-6 px-10 h-auto"
+                variant="outline"
+                className="border-white text-white hover:bg-white hover:text-primary text-lg font-bold py-6 px-8 h-auto"
               >
                 <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}>
-                  <Phone className="mr-3 h-6 w-6" />
+                  <Phone className="mr-2 h-5 w-5" />
                   {siteConfig.phone}
                 </a>
               </Button>
-            </div>
-
-            {/* Info Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-              <div className="bg-card p-6 rounded-xl border border-border">
-                <div className="flex items-start gap-4">
-                  <Clock className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <h3 className="font-bold text-foreground mb-2">Hours</h3>
-                    <p className="text-muted-foreground text-sm">
-                      {siteConfig.hours.weekdays}<br />
-                      {siteConfig.hours.friday}<br />
-                      {siteConfig.hours.saturday}<br />
-                      {siteConfig.hours.sunday}
-                    </p>
-                    <p className="text-primary text-sm mt-2 font-medium">{siteConfig.hours.note}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-card p-6 rounded-xl border border-border">
-                <div className="flex items-start gap-4">
-                  <Mail className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <h3 className="font-bold text-foreground mb-2">Email</h3>
-                    <a 
-                      href={`mailto:${siteConfig.email}`} 
-                      className="text-muted-foreground hover:text-primary text-sm break-all"
-                    >
-                      {siteConfig.email}
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* What to Expect */}
-            <div className="p-6 bg-muted/50 rounded-xl border border-border">
-              <h3 className="font-bold text-foreground mb-4 flex items-center gap-2">
-                <CheckCircle className="h-5 w-5 text-primary" /> What to Expect
-              </h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>• We'll confirm a service window that works for you</li>
-                <li>• Technician inspects and explains the issue</li>
-                <li>• You approve the quote before work begins</li>
-                <li>• We complete the repair and test thoroughly</li>
-              </ul>
+              <Button
+                asChild
+                size="lg"
+                className="bg-secondary hover:bg-secondary/90 text-white text-lg font-bold py-6 px-8 h-auto"
+              >
+                <Link to="/services">View Services</Link>
+              </Button>
             </div>
           </div>
         </section>
