@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import logo from "@/assets/logo.png";
 
@@ -44,6 +44,23 @@ export const Footer = () => {
             </ul>
           </div>
 
+          {/* Service Areas */}
+          <div>
+            <h3 className="font-bold text-lg mb-4 text-foreground">Service Areas</h3>
+            <ul className="space-y-2">
+              {siteConfig.serviceAreas.map((city) => (
+                <li key={city}>
+                  <Link
+                    to={`/service-areas/${city.toLowerCase().replace(/\s+/g, "-")}`}
+                    className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                  >
+                    {city}, AL
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Contact Info */}
           <div>
             <h3 className="font-bold text-lg mb-4 text-foreground">Contact</h3>
@@ -75,22 +92,6 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Hours */}
-          <div>
-            <h3 className="font-bold text-lg mb-4 text-foreground">Hours</h3>
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-start gap-3">
-                <Clock className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                <div className="text-muted-foreground">
-                  <p>{siteConfig.hours.weekdays}</p>
-                  <p>{siteConfig.hours.friday}</p>
-                  <p>{siteConfig.hours.saturday}</p>
-                  <p>{siteConfig.hours.sunday}</p>
-                  <p className="text-primary mt-2">{siteConfig.hours.note}</p>
-                </div>
-              </li>
-            </ul>
-          </div>
         </div>
 
         <div className="border-t border-border pt-8">
