@@ -61,7 +61,7 @@ const ContactPage = () => {
               <h3 className="font-bold text-lg text-foreground mb-2">Email</h3>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="text-primary font-semibold hover:underline break-all"
+                className="text-primary font-semibold hover:underline text-sm"
               >
                 {siteConfig.email}
               </a>
@@ -95,8 +95,7 @@ const ContactPage = () => {
               <Button
                 asChild
                 size="lg"
-                variant="outline"
-                className="border-white text-white hover:bg-white hover:text-primary text-lg font-bold py-6 px-8 h-auto"
+                className="bg-white text-primary hover:bg-white/90 text-lg font-bold py-6 px-8 h-auto"
               >
                 <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}>
                   <Phone className="mr-2 h-5 w-5" />
